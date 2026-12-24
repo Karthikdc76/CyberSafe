@@ -1,0 +1,16 @@
+{
+  "name": "cybersafe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CyberSafe — Cyber Security Awareness Platform built with Django templates, vanilla CSS, and vanilla JavaScript (no React or Vite).",
+  "scripts": {
+    "dev": ".\\.venv\\Scripts\\python.exe manage.py runserver 127.0.0.1:8000",
+    "start": ".\\.venv\\Scripts\\python.exe manage.py runserver 127.0.0.1:8000",
+    "check": "node --check static/js/app.js && .\\.venv\\Scripts\\python.exe manage.py check",
+    "migrate": ".\\.venv\\Scripts\\python.exe manage.py migrate",
+    "seed": ".\\.venv\\Scripts\\python.exe manage.py seed_cybersafe",
+    "test": ".\\.venv\\Scripts\\python.exe manage.py test core"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
