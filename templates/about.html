@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}About — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container-narrow">
+  <div class="sheet enter">
+    <span class="eyebrow-pill">About CyberSafe</span>
+    <h1 class="page-title" style="margin-top:18px;">Practical Cyber Safety <span class="text-muted-tone">for Everyone.</span></h1>
+    <p class="lead-copy" style="margin-top:16px;max-width:650px;">
+      CyberSafe is a Cyber Security Awareness Platform built to help everyday users recognize phishing attempts, digital arrest scams, and malicious applications before any harm occurs.
+    </p>
+
+    <div class="lesson-concepts" style="margin-top:34px;grid-template-columns:1fr 1fr;">
+      <div class="concept-tile">
+        <h3>Why It Matters</h3>
+        <p>Most online fraud exploits human trust and urgency rather than software flaws. Calm, plain-language education closes that gap quickly.</p>
+      </div>
+      <div class="concept-tile">
+        <h3>How the Analyzer Works</h3>
+        <p>Our Django backend runs a transparent multi-signal engine evaluating suspicious URLs, authority impersonation, coercion cues, APK lures, and payment requests.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;background-color:var(--bg);border-radius:22px;padding:24px;">
+      <h2 style="margin:0 0 12px;font-size:1.15rem;font-weight:600;">Platform Architecture</h2>
+      <ul class="clean-list">
+        <li><span class="list-bullet-dot"></span><span><strong>Backend:</strong> Python &amp; Django with PostgreSQL-ready configuration (and SQLite fallback for local development).</span></li>
+        <li><span class="list-bullet-dot"></span><span><strong>Scam Detection:</strong> Explainable weighted scoring rules with URL heuristic inspection and benign-notice dampening.</span></li>
+        <li><span class="list-bullet-dot"></span><span><strong>Certification:</strong> Server-scored quiz engine paired with automatic ReportLab PDF certificate generation and verification IDs.</span></li>
+      </ul>
+    </div>
+
+    <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;">
+      <a href="{% url 'analyzer' %}" class="btn btn-primary">Try Scam Analyzer</a>
+      <a href="{% url 'contact' %}" class="btn btn-secondary">Contact Us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

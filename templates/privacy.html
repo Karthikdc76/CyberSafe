@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container-narrow">
+  <div class="sheet enter">
+    <span class="eyebrow-pill">Privacy Policy</span>
+    <h1 class="page-title" style="margin-top:18px;font-size:clamp(1.85rem,3.6vw,2.6rem);">Your Privacy, <span class="text-muted-tone">Respected.</span></h1>
+    <p class="lead-copy" style="margin-top:14px;max-width:620px;">
+      CyberSafe is built for education and awareness. We collect only the minimum data needed to run learning progress, quiz scoring, analysis history, and certificate verification.
+    </p>
+
+    <div style="margin-top:32px;display:grid;gap:22px;">
+      <div>
+        <h2 style="margin:0 0 8px;font-size:1.12rem;font-weight:600;">1. Messages Analyzed</h2>
+        <p style="margin:0;color:var(--muted);line-height:1.68;">
+          Messages submitted to the Scam Analyzer are evaluated on our server to compute risk scores and explainable warning indicators. Please avoid pasting passwords, full bank account numbers, or private OTPs. Signed-in users may remove saved scan history entries at any time.
+        </p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 8px;font-size:1.12rem;font-weight:600;">2. Accounts &amp; Progress</h2>
+        <p style="margin:0;color:var(--muted);line-height:1.68;">
+          Account passwords are stored using Django's salted cryptographic hashing. Learning module completion and quiz scores are stored to provide accurate progress tracking and dashboard records.
+        </p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 8px;font-size:1.12rem;font-weight:600;">3. Certificates &amp; Verification</h2>
+        <p style="margin:0;color:var(--muted);line-height:1.68;">
+          Generated PDF certificates include a unique verification code so recipients or institutions can confirm authenticity on the verification page, displaying only the holder name, course title, score percentage, and issue date.
+        </p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 8px;font-size:1.12rem;font-weight:600;">4. Contact Submissions</h2>
+        <p style="margin:0;color:var(--muted);line-height:1.68;">
+          Messages sent through the Contact form are retained solely to respond to inquiries or improve scam detection coverage.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Verify Certificate — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container-narrow">
+  <div class="sheet hero-sheet enter" style="padding-block: clamp(48px, 7vw, 84px);">
+    {% if certificate %}
+      <span class="risk-badge is-low"><span class="risk-dot"></span>Verified Authentic Certificate</span>
+      <h1 class="page-title" style="margin-top:18px;font-size:clamp(1.85rem,3.6vw,2.6rem);">{{ certificate.recipient_name }}</h1>
+      <p class="lead-copy" style="margin-top:12px;">{{ certificate.course_title }}</p>
+
+      <div class="result-summary-grid" style="width:100%;max-width:600px;">
+        <div class="summary-tile">
+          <div class="summary-tile-value" style="font-size:1.25rem;">{{ certificate.certificate_code }}</div>
+          <div class="summary-tile-label">Certificate ID</div>
+        </div>
+        <div class="summary-tile">
+          <div class="summary-tile-value" style="font-size:1.25rem;">{{ certificate.score_percentage }}%</div>
+          <div class="summary-tile-label">Score Achieved</div>
+        </div>
+        <div class="summary-tile">
+          <div class="summary-tile-value" style="font-size:1.25rem;">{{ certificate.issued_at|date:"d M Y" }}</div>
+          <div class="summary-tile-label">Issue Date</div>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;">
+        <a href="{% url 'certificate_download' certificate_id=certificate.id %}" class="btn btn-primary">Download PDF Copy</a>
+      </div>
+    {% else %}
+      <span class="risk-badge is-high"><span class="risk-dot"></span>Certificate Not Found</span>
+      <h1 class="page-title" style="margin-top:18px;font-size:clamp(1.75rem,3.4vw,2.4rem);">No Match for &ldquo;{{ lookup_code }}&rdquo;</h1>
+      <p class="lead-copy" style="margin-top:12px;">
+        Please double-check the certificate verification code printed on the bottom-right corner of the PDF certificate.
+      </p>
+      <div style="margin-top:28px;">
+        <a href="{% url 'home' %}" class="btn btn-secondary">Return Home</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

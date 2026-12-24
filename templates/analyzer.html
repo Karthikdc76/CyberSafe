@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Scam Message Analyzer — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="sheet">
+    <div class="centered-header enter">
+      <span class="eyebrow-pill">AI Scam Message Analyzer</span>
+      <h1 class="page-title">Analyze Any <span class="text-muted-tone">Suspicious Message.</span></h1>
+      <p class="lead-copy">
+        Our backend inspects URLs, urgency tactics, authority impersonation, payment coercion, and APK lure patterns to deliver an instant, explainable risk assessment.
+      </p>
+    </div>
+
+    {% include "partials/_analyzer_widget.html" with input_id="dedicated-scam-input" %}
+  </div>
+</section>
+
+<section class="container section-band-tight">
+  <div class="sheet-compact reveal">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;">
+      <div>
+        <h2 style="margin:0;font-size:1.35rem;font-weight:600;letter-spacing:-0.02em;">Your Recent Analyses</h2>
+        <p style="margin:4px 0 0;font-size:0.88rem;color:var(--muted);">
+          {% if user.is_authenticated %}
+            Saved securely to your account so you can review or remove them anytime.
+          {% else %}
+            Sign in or create an account to save your analysis history.
+          {% endif %}
+        </p>
+      </div>
+      {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}?next={% url 'analyzer' %}" class="btn btn-secondary btn-sm">Login to Save History</a>
+      {% endif %}
+    </div>
+
+    <div class="history-list" data-analysis-history>
+      {% if recent_analyses %}
+        {% for entry in recent_analyses %}
+          <div class="history-row" data-history-id="{{ entry.id }}">
+            <div class="history-main">
+              <div class="history-title">{{ entry.category }}</div>
+              <div class="history-sub">{{ entry.message_preview }} &middot; {{ entry.created_at|date:"d M Y, h:i A" }}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="risk-badge is-{{ entry.risk_level }}">{{ entry.get_risk_level_display }} Risk &middot; {{ entry.risk_score }}</span>
+              <button type="button" class="btn btn-ghost btn-sm" data-delete-analysis="{{ entry.id }}">Remove</button>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="result-empty-note" data-history-empty>
+          {% if user.is_authenticated %}
+            No analyses saved yet. Paste a message above to run your first scan.
+          {% else %}
+            Guest scans work instantly above without an account.
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

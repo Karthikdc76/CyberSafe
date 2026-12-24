@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Quiz Result — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container-narrow">
+  <div class="sheet enter">
+    <div class="centered-header">
+      {% if attempt.passed %}
+        <span class="risk-badge is-low"><span class="risk-dot"></span>Passed &middot; Certificate Eligible</span>
+        <h1 class="page-title" style="font-size:clamp(1.9rem,3.6vw,2.75rem);">Well Done. <span class="text-muted-tone">You Passed.</span></h1>
+        <p class="lead-copy">
+          You scored {{ attempt.percentage }}% on the CyberSafe awareness assessment, demonstrating strong recognition of everyday digital threats.
+        </p>
+      {% else %}
+        <span class="risk-badge is-medium"><span class="risk-dot"></span>Score Below {{ pass_percentage }}%</span>
+        <h1 class="page-title" style="font-size:clamp(1.9rem,3.6vw,2.75rem);">Almost There. <span class="text-muted-tone">Review &amp; Retry.</span></h1>
+        <p class="lead-copy">
+          You scored {{ attempt.percentage }}%. Review the explanations below, revisit any learning topic, and retake the quiz to reach {{ pass_percentage }}%.
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="result-summary-grid">
+      <div class="summary-tile">
+        <div class="summary-tile-value">{{ attempt.percentage }}%</div>
+        <div class="summary-tile-label">Final Score</div>
+      </div>
+      <div class="summary-tile">
+        <div class="summary-tile-value">{{ attempt.score }} / {{ attempt.total_questions }}</div>
+        <div class="summary-tile-label">Correct Answers</div>
+      </div>
+      <div class="summary-tile">
+        <div class="summary-tile-value">{{ completed_count }} / {{ total_modules }}</div>
+        <div class="summary-tile-label">Course Modules</div>
+      </div>
+    </div>
+
+    {% if attempt.passed %}
+      <div class="certificate-card">
+        {% if certificate %}
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+            <div>
+              <div style="font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);">Certificate Issued</div>
+              <h2 style="margin:6px 0 4px;font-size:1.35rem;font-weight:600;">{{ certificate.recipient_name }}</h2>
+              <div style="font-size:0.86rem;color:var(--muted);">
+                ID: <strong style="color:var(--ink);">{{ certificate.certificate_code }}</strong> &middot;
+                Issued {{ certificate.issued_at|date:"d M Y" }}
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="{% url 'certificate_download' certificate_id=certificate.id %}" class="btn btn-primary">
+                Download PDF Certificate
+              </a>
+              <a href="{% url 'certificate_verify' certificate_code=certificate.certificate_code %}" class="btn btn-secondary">
+                Verify ID
+              </a>
+            </div>
+          </div>
+        {% else %}
+          <h2 style="margin:0 0 8px;font-size:1.25rem;font-weight:600;">Generate Your PDF Certificate</h2>
+          <p style="margin:0 0 18px;font-size:0.92rem;color:var(--ink-soft);">
+            Enter your full name below to automatically generate your verifiable CyberSafe certificate PDF.
+          </p>
+          <form method="post" action="{% url 'certificate_issue' attempt_id=attempt.id %}" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+            {% csrf_token %}
+            <div style="flex:1;min-width:220px;">
+              <label for="{{ cert_form.recipient_name.id_for_label }}" class="field-label" style="display:block;margin-bottom:6px;">
+                {{ cert_form.recipient_name.label }}
+              </label>
+              {{ cert_form.recipient_name }}
+            </div>
+            <button type="submit" class="btn btn-primary" style="min-height:48px;">Generate Certificate</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div style="margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+      <a href="{% url 'quiz' %}" class="btn btn-secondary">Retake Quiz</a>
+      <a href="{% url 'learning_list' %}" class="btn btn-ghost">Back to Learning</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" class="btn btn-ghost">View Dashboard</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="container-narrow section-band-tight">
+  <h2 style="margin:0 0 6px;font-size:1.4rem;font-weight:600;letter-spacing:-0.02em;">Answer Review</h2>
+  <p style="margin:0;font-size:0.92rem;color:var(--muted);">Understand the reasoning behind every question.</p>
+
+  <div class="review-list">
+    {% for item in attempt.review_items %}
+      <article class="review-item reveal">
+        <div class="review-head">
+          <span class="eyebrow-pill">{{ item.topic_label }}</span>
+          {% if item.is_correct %}
+            <span class="risk-badge is-low" style="padding:4px 11px;font-size:0.75rem;">Correct</span>
+          {% else %}
+            <span class="risk-badge is-high" style="padding:4px 11px;font-size:0.75rem;">Incorrect</span>
+          {% endif %}
+        </div>
+        <h3 class="review-prompt">{{ item.order }}. {{ item.prompt }}</h3>
+        <div class="review-meta">
+          <div>Your answer: <strong style="color:var(--ink);">{{ item.selected_text }}</strong></div>
+          {% if not item.is_correct %}
+            <div style="margin-top:2px;">Correct answer: <strong style="color:var(--accent);">{{ item.correct_text }}</strong></div>
+          {% endif %}
+          <p style="margin:8px 0 0;color:var(--ink-soft);">{{ item.explanation }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

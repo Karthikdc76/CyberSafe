@@ -1,0 +1,29 @@
+<footer class="container" style="padding-bottom: 28px;">
+  <div class="cta-footer-sheet reveal {% if active_nav != 'home' %}is-compact{% endif %}">
+    {% if active_nav == 'home' %}
+      <div class="cta-emblem" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3.2L19.2 6.3V11.6C19.2 16.2 16.1 19.6 12 21.3C7.9 19.6 4.8 16.2 4.8 11.6V6.3L12 3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9.1 12.1L11.2 14.2L15.1 10.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="cta-title">Make Your Digital <span class="text-muted-tone">World Safer.</span></h2>
+      <p class="cta-sub">Learn to identify threats before they become problems.</p>
+      <a href="{% if user.is_authenticated %}{% url 'learning_list' %}{% else %}{% url 'register' %}{% endif %}" class="btn btn-primary">
+        <span>Start Your Cyber Safety Journey</span>
+        <svg class="btn-icon-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    {% endif %}
+
+    <div class="site-footer-row" {% if active_nav != 'home' %}style="margin-top:0;border-top:none;padding-top:0;"{% endif %}>
+      <div>&copy; {{ current_year }} CyberSafe. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'privacy' %}">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>

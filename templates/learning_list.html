@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Cybersecurity Learning — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="sheet hero-sheet" style="padding-block: clamp(44px, 6vw, 72px);">
+    <span class="eyebrow-pill enter">Cybersecurity Learning</span>
+    <h1 class="page-title enter enter-d1" style="margin-top:18px;max-width:720px;">
+      Simple Guides for <span class="text-muted-tone">Everyday Safety.</span>
+    </h1>
+    <p class="lead-copy enter enter-d2" style="margin-top:16px;">
+      Complete all three topics at your own pace, then verify your knowledge with our quiz to earn a downloadable PDF certificate.
+    </p>
+
+    <div class="enter enter-d3" style="width:100%;max-width:440px;margin-top:30px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--muted);margin-bottom:8px;">
+        <span>Course progress</span>
+        <span style="color:var(--ink);font-weight:600;">{{ completed_count }} / {{ total_modules }} completed</span>
+      </div>
+      <div class="quiz-progress-bar" style="margin-bottom:0;">
+        <div class="quiz-progress-fill" style="width: {{ progress_percent }}%;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section-band-tight">
+  <div class="learning-grid" style="margin-top:0;">
+    {% for item in module_items %}
+      <article class="topic-card reveal {% if forloop.counter == 2 %}reveal-d1{% elif forloop.counter == 3 %}reveal-d2{% endif %}">
+        <div class="topic-top">
+          <span class="topic-index">0{{ forloop.counter }}</span>
+          {% if item.completed %}
+            <span class="status-pill is-done">Completed</span>
+          {% else %}
+            <span class="status-pill is-pending">{{ item.module.reading_minutes }} min read</span>
+          {% endif %}
+        </div>
+        <h2 class="topic-title">{{ item.module.title }}</h2>
+        <p class="topic-desc">{{ item.module.short_description }}</p>
+        <div class="topic-foot">
+          <a href="{% url 'learning_detail' slug=item.module.slug %}" class="btn btn-primary btn-sm">
+            <span>{% if item.completed %}Review Lesson{% else %}Start Learning{% endif %}</span>
+            <svg class="btn-icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container">
+  <div class="quiz-strip reveal">
+    <div class="quiz-strip-copy">
+      <span class="eyebrow-pill">Final Assessment</span>
+      <h2 class="quiz-strip-title">Ready for the Awareness Quiz?</h2>
+      <p class="quiz-strip-desc">Score {{ pass_percentage }}% or higher to earn your official downloadable CyberSafe PDF certificate.</p>
+    </div>
+    <div class="quiz-strip-actions">
+      <a href="{% url 'quiz' %}" class="btn btn-primary">Start Quiz</a>
+      {% if latest_certificate %}
+        <a href="{% url 'certificate_download' certificate_id=latest_certificate.id %}" class="btn btn-secondary">Download Certificate</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

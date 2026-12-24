@@ -1,0 +1,54 @@
+<div class="analyzer-wrap" data-analyzer data-endpoint="{% url 'api_analyze' %}">
+  <div class="channel-pills" role="group" aria-label="Message channel">
+    <button type="button" class="channel-pill is-active" data-channel="auto" aria-pressed="true">Auto-detect</button>
+    <button type="button" class="channel-pill" data-channel="sms" aria-pressed="false">SMS / WhatsApp</button>
+    <button type="button" class="channel-pill" data-channel="email" aria-pressed="false">Email</button>
+    <button type="button" class="channel-pill" data-channel="call" aria-pressed="false">Call Transcript</button>
+  </div>
+
+  <div class="analyzer-field">
+    <label for="{{ input_id|default:'scam-message-input' }}" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+      Paste message to analyze
+    </label>
+    <textarea
+      id="{{ input_id|default:'scam-message-input' }}"
+      class="analyzer-textarea"
+      maxlength="8000"
+      data-analyzer-input
+      placeholder="Paste a suspicious SMS, email, WhatsApp message, link, or call transcript here to inspect threat patterns..."
+    ></textarea>
+    <div class="analyzer-meta-bar">
+      <span>Evaluated on our backend engine</span>
+      <span data-char-count>0 / 8,000</span>
+    </div>
+  </div>
+
+  <div class="sample-row">
+    <span class="sample-label">Try an example:</span>
+    {% for sample in sample_messages %}
+      <button
+        type="button"
+        class="sample-chip"
+        data-sample-text="{{ sample.text }}"
+        data-sample-channel="{{ sample.channel }}"
+      >{{ sample.label }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="analyzer-actions">
+    <button type="button" class="btn btn-primary" data-analyze-btn>
+      <span class="btn-spinner" data-btn-spinner hidden aria-hidden="true"></span>
+      <span data-btn-label>Analyze Message</span>
+    </button>
+    <button type="button" class="btn btn-secondary" data-clear-btn>Clear</button>
+  </div>
+
+  <div class="analyzer-error" data-analyzer-error role="alert" hidden></div>
+
+  <div class="analyzer-loading" data-analyzer-loading hidden aria-live="polite">
+    <div style="font-size:0.92rem;font-weight:500;color:var(--ink);">Scanning links, impersonation cues, and risk patterns...</div>
+    <div class="loading-pulse-track"><div class="loading-pulse-fill"></div></div>
+  </div>
+
+  <div class="analyzer-result" data-analyzer-result hidden aria-live="polite"></div>
+</div>

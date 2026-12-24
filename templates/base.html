@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CyberSafe — Digital Safety &amp; Scam Awareness{% endblock %}</title>
+  <meta name="description" content="Cyber Security Awareness Platform for Phishing, Digital Arrest Scams, and Malicious Applications.">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  {% include "partials/_nav.html" %}
+
+  <main class="page-shell">
+    {% if messages %}
+      <div class="container">
+        <div class="messages-wrap" role="status" aria-live="polite">
+          {% for message in messages %}
+            <div class="flash-banner {% if message.tags == 'success' %}is-success{% elif message.tags == 'error' %}is-error{% else %}is-info{% endif %}">
+              <span>{{ message }}</span>
+              <button type="button" class="flash-close" data-flash-close aria-label="Dismiss notification">&times;</button>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/_footer.html" %}
+
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

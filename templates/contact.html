@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Contact — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container-narrow">
+  <div class="sheet enter">
+    <div class="centered-header" style="margin-bottom:30px;">
+      <span class="eyebrow-pill">Contact</span>
+      <h1 class="page-title" style="font-size:clamp(1.85rem,3.6vw,2.6rem);">Get in <span class="text-muted-tone">Touch.</span></h1>
+      <p class="lead-copy" style="max-width:480px;">
+        Share feedback, suggest a new scam pattern for our analyzer, or reach out with questions about CyberSafe.
+      </p>
+    </div>
+
+    {% if submitted %}
+      <div class="certificate-card" style="text-align:center;margin-top:0;margin-bottom:26px;">
+        <h2 style="margin:0 0 6px;font-size:1.2rem;font-weight:600;">Message Received</h2>
+        <p style="margin:0;color:var(--ink-soft);font-size:0.93rem;">Thank you for contacting CyberSafe. Your submission has been saved cleanly.</p>
+      </div>
+    {% endif %}
+
+    <form method="post" class="form-stack" style="max-width:560px;margin-inline:auto;">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field-group">
+          <label for="{{ field.id_for_label }}" class="field-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="field-error">{{ field.errors.0 }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary" style="margin-top:6px;">Send Message</button>
+    </form>
+
+    <p style="margin:26px 0 0;text-align:center;font-size:0.84rem;color:var(--muted);">
+      For active cyber fraud or financial loss in India, immediately call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong>.
+    </p>
+  </div>
+</section>
+{% endblock %}

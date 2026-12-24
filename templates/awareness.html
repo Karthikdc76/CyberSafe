@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Threat Awareness — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="sheet hero-sheet" style="padding-block: clamp(44px, 6vw, 76px);">
+    <span class="eyebrow-pill enter">Threat Awareness</span>
+    <h1 class="page-title enter enter-d1" style="margin-top:18px;max-width:720px;">
+      Recognize Modern Scams <span class="text-muted-tone">Before They Strike.</span>
+    </h1>
+    <p class="lead-copy enter enter-d2" style="margin-top:18px;">
+      Most cyber fraud relies on urgency, fear, or disguised links rather than technical hacking. Understanding these three threat categories keeps you safe every day.
+    </p>
+    <div class="hero-actions enter enter-d3">
+      <a href="{% url 'analyzer' %}" class="btn btn-primary">Open Scam Analyzer</a>
+      <a href="{% url 'quiz' %}" class="btn btn-secondary">Take Awareness Quiz</a>
+    </div>
+  </div>
+</section>
+
+<section class="container section-band-tight">
+  <div style="display:grid;gap:20px;">
+    {% for item in module_items %}
+      <article class="sheet-compact reveal">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px;">
+          <div style="max-width:680px;">
+            <span class="eyebrow-pill">Topic 0{{ forloop.counter }}</span>
+            <h2 class="section-title" style="margin-top:14px;font-size:clamp(1.5rem,2.8vw,2.1rem);">{{ item.module.title }}</h2>
+            <p class="lead-copy" style="margin-top:12px;max-width:640px;">{{ item.module.overview }}</p>
+          </div>
+          {% if item.completed %}
+            <span class="status-pill is-done">Completed</span>
+          {% else %}
+            <span class="status-pill is-pending">{{ item.module.reading_minutes }} min read</span>
+          {% endif %}
+        </div>
+
+        <div class="lesson-concepts" style="margin-top:26px;">
+          {% for concept in item.module.key_concepts %}
+            <div class="concept-tile">
+              <h3>{{ concept.title }}</h3>
+              <p>{{ concept.body }}</p>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="{% url 'learning_detail' slug=item.module.slug %}" class="btn btn-primary btn-sm">Start Learning</a>
+          <a href="{% url 'analyzer' %}" class="btn btn-secondary btn-sm">Test a Message</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

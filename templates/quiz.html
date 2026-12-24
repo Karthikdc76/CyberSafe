@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Awareness Quiz — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container-narrow">
+  <div class="sheet enter">
+    <div class="centered-header" style="margin-bottom:32px;">
+      <span class="eyebrow-pill">CyberSafe Assessment</span>
+      <h1 class="page-title" style="font-size:clamp(1.75rem,3.4vw,2.5rem);">Test Your <span class="text-muted-tone">Awareness.</span></h1>
+      <p class="lead-copy" style="max-width:500px;">
+        Answer {{ question_count }} multiple-choice questions covering phishing, digital arrest scams, and malicious apps. Pass with {{ pass_percentage }}% or higher to receive your PDF certificate.
+      </p>
+    </div>
+
+    {% if questions %}
+      <form method="post" action="{% url 'quiz_submit' %}" data-quiz-form>
+        {% csrf_token %}
+
+        <div class="quiz-step-meta">
+          <span data-quiz-step-label>Question 1 of {{ question_count }}</span>
+          <span>Modules completed: {{ completed_count }} / {{ total_modules }}</span>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" data-quiz-progress style="width: 8%;"></div>
+        </div>
+
+        {% for q in questions %}
+          <div class="quiz-question-card {% if forloop.first %}is-active{% endif %}" data-quiz-card>
+            <span class="eyebrow-pill" style="margin-bottom:10px;">{{ q.topic_label }}</span>
+            <h2 class="quiz-question-text">{{ q.prompt }}</h2>
+            <div class="quiz-options">
+              {% for option in q.options %}
+                <label class="quiz-option">
+                  <input type="radio" name="question_{{ q.id }}" value="{{ forloop.counter0 }}">
+                  <span class="quiz-radio-ui" aria-hidden="true"></span>
+                  <span class="quiz-option-text">{{ option }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+
+        <div class="analyzer-error" data-quiz-error role="alert" hidden></div>
+
+        <div class="quiz-nav-row">
+          <button type="button" class="btn btn-secondary" data-quiz-prev disabled>Previous</button>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn btn-primary" data-quiz-next>Next Question</button>
+            <button type="submit" class="btn btn-accent" data-quiz-submit hidden>Submit Quiz</button>
+          </div>
+        </div>
+      </form>
+    {% else %}
+      <div style="text-align:center;padding:24px 0;color:var(--muted);">
+        Quiz questions have not been seeded yet. Run <code>python manage.py seed_cybersafe</code> to populate the quiz.
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

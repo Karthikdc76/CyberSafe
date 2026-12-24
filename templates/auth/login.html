@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Login — CyberSafe{% endblock %}
+
+{% block content %}
+<section class="container-narrow" style="max-width:540px;">
+  <div class="sheet enter">
+    <div class="centered-header" style="margin-bottom:28px;">
+      <span class="eyebrow-pill">Welcome Back</span>
+      <h1 class="page-title" style="font-size:clamp(1.75rem,3vw,2.25rem);">Sign in to CyberSafe</h1>
+      <p class="lead-copy" style="font-size:0.94rem;">Access your learning progress, scan history, and certificates.</p>
+    </div>
+
+    {% if form.non_field_errors %}
+      <div class="analyzer-error" style="margin-top:0;margin-bottom:18px;">
+        {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" class="form-stack">
+      {% csrf_token %}
+      {% if request.GET.next %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
+      {% endif %}
+      {% for field in form %}
+        <div class="field-group">
+          <label for="{{ field.id_for_label }}" class="field-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="field-error">{{ field.errors.0 }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary" style="margin-top:6px;">Login</button>
+    </form>
+
+    <p style="margin:24px 0 0;text-align:center;font-size:0.88rem;color:var(--muted);">
+      New to CyberSafe? <a href="{% url 'register' %}" style="color:var(--accent);font-weight:600;">Create an account</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

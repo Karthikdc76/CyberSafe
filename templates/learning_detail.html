@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ module.title }} — CyberSafe Learning{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="sheet enter">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;">
+      <a href="{% url 'learning_list' %}" class="btn btn-ghost btn-sm" style="padding-left:0;">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M12.5 8H3.5M7 4.5L3.5 8L7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Learning
+      </a>
+      {% if is_completed %}
+        <span class="status-pill is-done">Completed</span>
+      {% else %}
+        <span class="status-pill is-pending">Module 0{{ module_number }} &middot; {{ module.reading_minutes }} min read</span>
+      {% endif %}
+    </div>
+
+    <h1 class="page-title">{{ module.title }}</h1>
+    <p class="lead-copy" style="margin-top:14px;max-width:680px;">{{ module.subtitle }}</p>
+    <p style="margin:26px 0 0;font-size:1rem;line-height:1.72;color:var(--ink-soft);max-width:740px;">{{ module.overview }}</p>
+
+    <div class="lesson-concepts" style="margin-top:34px;">
+      {% for concept in module.key_concepts %}
+        <div class="concept-tile">
+          <h3>{{ concept.title }}</h3>
+          <p>{{ concept.body }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container section-band-tight">
+  <div class="sheet-compact reveal">
+    <h2 style="margin:0 0 18px;font-size:1.35rem;font-weight:600;letter-spacing:-0.02em;">Warning Signs to Watch For</h2>
+    <ul class="clean-list">
+      {% for flag in module.red_flags %}
+        <li>
+          <span class="list-bullet-dot list-bullet-warn" aria-hidden="true"></span>
+          <span>{{ flag }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if module.real_world_example %}
+      <div class="example-box" style="margin-top:32px;">
+        <span class="eyebrow-pill eyebrow-pill-white">{{ module.real_world_example.label }}</span>
+        <div class="example-quote">{{ module.real_world_example.message }}</div>
+        <ul class="clean-list">
+          {% for note in module.real_world_example.annotations %}
+            <li>
+              <span class="list-bullet-dot" aria-hidden="true"></span>
+              <span>{{ note }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div style="margin-top:34px;">
+      <h2 style="margin:0 0 18px;font-size:1.35rem;font-weight:600;letter-spacing:-0.02em;">How to Protect Yourself</h2>
+      <ul class="clean-list">
+        {% for step in module.protective_steps %}
+          <li>
+            <span class="list-bullet-dot" aria-hidden="true"></span>
+            <span>{{ step }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% if module.quick_check %}
+      <div class="example-box" style="margin-top:32px;background-color:var(--accent-soft);">
+        <div style="font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);">Quick Scenario Check</div>
+        <p style="margin:10px 0 8px;font-weight:600;color:var(--ink);">{{ module.quick_check.question }}</p>
+        <p style="margin:0;font-size:0.93rem;color:var(--ink-soft);line-height:1.6;">{{ module.quick_check.answer }}</p>
+      </div>
+    {% endif %}
+
+    <div style="margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+      <form method="post" action="{% url 'learning_complete' slug=module.slug %}" style="margin:0;">
+        {% csrf_token %}
+        <button type="submit" class="btn {% if is_completed %}btn-secondary{% else %}btn-accent{% endif %}">
+          {% if is_completed %}Completed &mdash; Mark Incomplete{% else %}Mark Module as Complete{% endif %}
+        </button>
+      </form>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        {% if prev_module %}
+          <a href="{% url 'learning_detail' slug=prev_module.slug %}" class="btn btn-ghost btn-sm">Previous Topic</a>
+        {% endif %}
+        {% if next_module %}
+          <a href="{% url 'learning_detail' slug=next_module.slug %}" class="btn btn-primary btn-sm">
+            Next: {{ next_module.title }}
+            <svg class="btn-icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        {% else %}
+          <a href="{% url 'quiz' %}" class="btn btn-primary btn-sm">
+            Proceed to Quiz
+            <svg class="btn-icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
