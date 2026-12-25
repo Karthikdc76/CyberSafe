@@ -6,7 +6,8 @@
   "scripts": {
     "dev": ".\\.venv\\Scripts\\python.exe manage.py runserver 127.0.0.1:8000",
     "start": ".\\.venv\\Scripts\\python.exe manage.py runserver 127.0.0.1:8000",
-    "check": "node --check static/js/app.js && .\\.venv\\Scripts\\python.exe manage.py check",
+    "build": "node --check frontend/js/data.js && node --check frontend/js/api.js && node --check frontend/js/auth.js && node --check frontend/js/main.js && node -e \"const fs=require('fs'); fs.rmSync('dist',{recursive:true,force:true}); fs.cpSync('frontend','dist',{recursive:true}); console.log('Built static frontend to dist/');\"",
+    "check": "node --check static/js/app.js && node --check frontend/js/data.js && node --check frontend/js/api.js && node --check frontend/js/auth.js && node --check frontend/js/main.js && .\\.venv\\Scripts\\python.exe manage.py check",
     "migrate": ".\\.venv\\Scripts\\python.exe manage.py migrate",
     "seed": ".\\.venv\\Scripts\\python.exe manage.py seed_cybersafe",
     "test": ".\\.venv\\Scripts\\python.exe manage.py test core"
