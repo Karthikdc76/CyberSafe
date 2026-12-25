@@ -29,11 +29,39 @@ SECRET_KEY = os.environ.get(
 )
 DEBUG = _env_bool("DJANGO_DEBUG", True)
 
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver").split(",")
-    if host.strip()
-]
+
+def _normalize_host(raw: str) -> str:
+    host = raw.strip()
+    if not host:
+        return ""
+    if "://" in host:
+        host = urlparse(host).hostname or ""
+    else:
+        host = host.split("/", 1)[0]
+    return host.strip()
+
+
+def _build_allowed_hosts() -> list[str]:
+    hosts: list[str] = []
+    seen: set[str] = set()
+
+    def _add(raw_host: str) -> None:
+        host = _normalize_host(raw_host)
+        if host and host.lower() not in seen:
+            hosts.append(host)
+            seen.add(host.lower())
+
+    raw_allowed = os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver")
+    for raw_host in raw_allowed.split(","):
+        _add(raw_host)
+
+    for env_name in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        _add(os.environ.get(env_name, ""))
+
+    return hosts
+
+
+ALLOWED_HOSTS = _build_allowed_hosts()
 
 INSTALLED_APPS = [
     "django.contrib.admin",
