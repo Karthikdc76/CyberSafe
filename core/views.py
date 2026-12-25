@@ -14,6 +14,7 @@ from django.http import FileResponse, Http404, HttpRequest, HttpResponse, JsonRe
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from .analyzer_engine import analyze_message
@@ -131,6 +132,7 @@ def _get_user_can_access_attempt(request: HttpRequest, attempt: QuizAttempt) -> 
 
 
 @require_GET
+@ensure_csrf_cookie
 def home_view(request: HttpRequest) -> HttpResponse:
     module_items, completed_count, total_modules = _get_modules_with_status(request)
     latest_certificate = _get_latest_passed_certificate(request)
@@ -167,6 +169,7 @@ def awareness_view(request: HttpRequest) -> HttpResponse:
 
 
 @require_GET
+@ensure_csrf_cookie
 def analyzer_page_view(request: HttpRequest) -> HttpResponse:
     recent_analyses = []
     if request.user.is_authenticated:
