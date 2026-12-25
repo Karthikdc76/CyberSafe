@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — CyberSafe</title>
+  <meta name="description" content="Contact CyberSafe with feedback, scam reports, or questions.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header" data-site-header>
+    <div class="container">
+      <nav class="nav-inner" aria-label="Primary navigation">
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.2L19.2 6.3V11.6C19.2 16.2 16.1 19.6 12 21.3C7.9 19.6 4.8 16.2 4.8 11.6V6.3L12 3.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9.1 12.1L11.2 14.2L15.1 10.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>CyberSafe</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="awareness.html" class="nav-link">Awareness</a>
+          <a href="analyzer.html" class="nav-link">Scam Analyzer</a>
+          <a href="learning.html" class="nav-link">Learning</a>
+          <a href="about.html" class="nav-link is-active">About</a>
+        </div>
+        <div class="nav-actions" data-nav-actions>
+          <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+      <div class="mobile-drawer" data-mobile-drawer>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="awareness.html" class="nav-link">Awareness</a>
+        <a href="analyzer.html" class="nav-link">Scam Analyzer</a>
+        <a href="learning.html" class="nav-link">Learning</a>
+        <a href="about.html" class="nav-link is-active">About</a>
+        <div class="mobile-drawer-actions" data-mobile-nav-actions>
+          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="container-narrow">
+      <div class="sheet enter">
+        <div class="centered-header" style="margin-bottom:30px;">
+          <span class="eyebrow-pill">Contact</span>
+          <h1 class="page-title" style="font-size:clamp(1.85rem,3.6vw,2.6rem);">Get in <span class="text-muted-tone">Touch.</span></h1>
+          <p class="lead-copy" style="max-width:480px;">
+            Share feedback, suggest a new scam pattern for our analyzer, or reach out with questions about CyberSafe.
+          </p>
+        </div>
+
+        <div class="certificate-card" data-contact-success style="text-align:center;margin-top:0;margin-bottom:26px;" hidden>
+          <h2 style="margin:0 0 6px;font-size:1.2rem;font-weight:600;">Message Received</h2>
+          <p style="margin:0;color:var(--ink-soft);font-size:0.93rem;">Thank you for contacting CyberSafe. Your submission has been saved cleanly.</p>
+        </div>
+
+        <form class="form-stack" data-contact-form style="max-width:560px;margin-inline:auto;" novalidate>
+          <div class="analyzer-error" data-form-error role="alert" style="margin-top:0;" hidden></div>
+
+          <div class="field-group">
+            <label for="id_name" class="field-label">Name</label>
+            <input id="id_name" type="text" name="name" maxlength="120" required class="cs-input" placeholder="Your name">
+            <div class="field-error" data-field-error="name" hidden></div>
+          </div>
+
+          <div class="field-group">
+            <label for="id_email" class="field-label">Email</label>
+            <input id="id_email" type="email" name="email" required class="cs-input" placeholder="you@example.com">
+            <div class="field-error" data-field-error="email" hidden></div>
+          </div>
+
+          <div class="field-group">
+            <label for="id_subject" class="field-label">Subject</label>
+            <input id="id_subject" type="text" name="subject" maxlength="160" required class="cs-input" placeholder="How can we help?">
+            <div class="field-error" data-field-error="subject" hidden></div>
+          </div>
+
+          <div class="field-group">
+            <label for="id_message" class="field-label">Message</label>
+            <textarea id="id_message" name="message" rows="5" required class="cs-textarea" placeholder="Share feedback, report a scam pattern, or ask a question..."></textarea>
+            <div class="field-error" data-field-error="message" hidden></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:6px;">Send Message</button>
+        </form>
+
+        <p style="margin:26px 0 0;text-align:center;font-size:0.84rem;color:var(--muted);">
+          For active cyber fraud or financial loss in India, immediately call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container" style="padding-bottom: 28px;">
+    <div class="cta-footer-sheet reveal is-compact">
+      <div class="site-footer-row" style="margin-top:0;border-top:none;padding-top:0;">
+        <div>&copy; <span data-current-year>2026</span> CyberSafe. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

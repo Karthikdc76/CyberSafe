@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Result — CyberSafe</title>
+  <meta name="description" content="CyberSafe awareness quiz result, review, and certificate download.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header" data-site-header>
+    <div class="container">
+      <nav class="nav-inner" aria-label="Primary navigation">
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.2L19.2 6.3V11.6C19.2 16.2 16.1 19.6 12 21.3C7.9 19.6 4.8 16.2 4.8 11.6V6.3L12 3.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9.1 12.1L11.2 14.2L15.1 10.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>CyberSafe</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="awareness.html" class="nav-link">Awareness</a>
+          <a href="analyzer.html" class="nav-link">Scam Analyzer</a>
+          <a href="learning.html" class="nav-link is-active">Learning</a>
+          <a href="about.html" class="nav-link">About</a>
+        </div>
+        <div class="nav-actions" data-nav-actions>
+          <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+      <div class="mobile-drawer" data-mobile-drawer>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="awareness.html" class="nav-link">Awareness</a>
+        <a href="analyzer.html" class="nav-link">Scam Analyzer</a>
+        <a href="learning.html" class="nav-link is-active">Learning</a>
+        <a href="about.html" class="nav-link">About</a>
+        <div class="mobile-drawer-actions" data-mobile-nav-actions>
+          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell" data-quiz-result>
+    <section class="container-narrow">
+      <div class="sheet enter">
+        <div class="centered-header" data-result-empty>
+          <span class="eyebrow-pill">Quiz Result</span>
+          <h1 class="page-title" style="font-size:clamp(1.75rem,3.4vw,2.4rem);">No Attempt Loaded.</h1>
+          <p class="lead-copy">Complete the awareness quiz to view your score breakdown and certificate eligibility.</p>
+          <div style="margin-top:20px;">
+            <a href="quiz.html" class="btn btn-primary">Start Quiz</a>
+          </div>
+        </div>
+
+        <div data-result-content hidden>
+          <div class="centered-header">
+            <span class="risk-badge is-low" data-result-badge><span class="risk-dot"></span>Passed &middot; Certificate Eligible</span>
+            <h1 class="page-title" style="font-size:clamp(1.9rem,3.6vw,2.75rem);" data-result-heading>Well Done. <span class="text-muted-tone">You Passed.</span></h1>
+            <p class="lead-copy" data-result-lead></p>
+          </div>
+
+          <div class="result-summary-grid">
+            <div class="summary-tile">
+              <div class="summary-tile-value" data-result-pct>0%</div>
+              <div class="summary-tile-label">Final Score</div>
+            </div>
+            <div class="summary-tile">
+              <div class="summary-tile-value" data-result-raw>0 / 12</div>
+              <div class="summary-tile-label">Correct Answers</div>
+            </div>
+            <div class="summary-tile">
+              <div class="summary-tile-value" data-progress-count>0 / 3</div>
+              <div class="summary-tile-label">Course Modules</div>
+            </div>
+          </div>
+
+          <div class="certificate-card" data-certificate-section hidden>
+            <div data-certificate-issued hidden style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+              <div>
+                <div style="font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);">Certificate Issued</div>
+                <h2 style="margin:6px 0 4px;font-size:1.35rem;font-weight:600;" data-cert-name></h2>
+                <div style="font-size:0.86rem;color:var(--muted);" data-cert-meta></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="#" class="btn btn-primary" data-cert-download>Download PDF Certificate</a>
+                <a href="certificate-verify.html" class="btn btn-secondary" data-cert-verify>Verify ID</a>
+              </div>
+            </div>
+
+            <form data-cert-form>
+              <h2 style="margin:0 0 8px;font-size:1.25rem;font-weight:600;">Generate Your PDF Certificate</h2>
+              <p style="margin:0 0 18px;font-size:0.92rem;color:var(--ink-soft);">
+                Enter your full name below to automatically generate your verifiable CyberSafe certificate PDF.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+                <div style="flex:1;min-width:220px;">
+                  <label for="recipient-name-input" class="field-label" style="display:block;margin-bottom:6px;">
+                    Full Name for Certificate
+                  </label>
+                  <input id="recipient-name-input" type="text" name="recipient_name" maxlength="120" required class="cs-input" placeholder="Enter the full name to appear on your PDF certificate" autocomplete="name">
+                </div>
+                <button type="submit" class="btn btn-primary" style="min-height:48px;">Generate Certificate</button>
+              </div>
+              <div class="analyzer-error" data-cert-error role="alert" hidden></div>
+            </form>
+          </div>
+
+          <div style="margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+            <a href="quiz.html" class="btn btn-secondary">Retake Quiz</a>
+            <a href="learning.html" class="btn btn-ghost">Back to Learning</a>
+            <a href="dashboard.html" class="btn btn-ghost">View Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-narrow section-band-tight">
+      <h2 style="margin:0 0 6px;font-size:1.4rem;font-weight:600;letter-spacing:-0.02em;">Answer Review</h2>
+      <p style="margin:0;font-size:0.92rem;color:var(--muted);">Understand the reasoning behind every question.</p>
+      <div class="review-list" data-review-list></div>
+    </section>
+  </main>
+
+  <footer class="container" style="padding-bottom: 28px;">
+    <div class="cta-footer-sheet reveal is-compact">
+      <div class="site-footer-row" style="margin-top:0;border-top:none;padding-top:0;">
+        <div>&copy; <span data-current-year>2026</span> CyberSafe. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

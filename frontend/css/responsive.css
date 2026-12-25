@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .features-grid,
+  .learning-grid,
+  .lesson-concepts,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-item {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .result-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .analyzer-actions {
+    flex-direction: column;
+  }
+
+  .analyzer-actions .btn {
+    width: 100%;
+  }
+
+  .quiz-nav-row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .site-footer-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
